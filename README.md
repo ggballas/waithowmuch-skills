@@ -58,6 +58,40 @@ Ask your AI agent what any Amazon product or brand sells, what it keeps after fe
 | [amazon-case-studies](skills/amazon-case-studies/) | Researched brands similar to a product or niche | [zip](https://api.waithowmuch.com/go/zip-amazon-case-studies?from=root) |
 | [amazon-case-study-builder](skills/amazon-case-study-builder/) | A full WaitHowMuch-style case study of any brand, built with all of the above | [zip](https://api.waithowmuch.com/go/zip-amazon-case-study-builder?from=root) |
 
+## Data providers
+
+Every skill works two ways. **Option A:** your own provider keys, as marked in the provider columns. **Option B:** one WaitHowMuch key (`WHM_API_KEY`) in place of all of them.
+
+| Skill | Keepa | Jungle Scout | DataForSEO | Kalodata | Similarweb | **WaitHowMuch** (Option B) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| amazon-revenue-sales | ✓ |  |  |  |  | ✓ |
+| amazon-profit-calculator | ✓ |  |  |  |  | ✓ |
+| amazon-cogs-estimator | opt |  |  |  |  | ✓ |
+| amazon-adspend-estimator | opt | either | either |  |  | ✓ |
+| amazon-top-organic-keywords |  | either | either |  |  | ✓ |
+| amazon-listing-teardown | ✓ |  |  |  |  | ✓ |
+| amazon-review-insights | opt |  |  |  |  | ✓ |
+| amazon-brand-valuation | ✓ |  |  |  |  | ✓ |
+| amazon-design-based-product-finder | ✓ |  |  |  |  | ✓ |
+| alibaba-automated-supplier-contact |  |  |  |  |  | ✓ |
+| tiktok-shop-research |  |  |  | ✓ |  | ✓ |
+| brand-outside-traffic | opt |  | opt |  | opt | ✓ |
+| amazon-case-studies | ✓ |  |  |  |  | ✓ |
+| amazon-case-study-builder | ✓ | either | either | opt | opt | ✓ |
+| **Get a key →** | [key](https://api.waithowmuch.com/go/keepa-api?from=root) | [key](https://api.waithowmuch.com/go/junglescout-api?from=root) | [key](https://api.waithowmuch.com/go/dataforseo-api?from=root) | [key](https://api.waithowmuch.com/go/kalodata-api?from=root) | [key](https://api.waithowmuch.com/go/similarweb-api?from=root) | [key](https://api.waithowmuch.com/go/whm-key?from=root) |
+
+Provider columns: ✓ needed; either: one of the two; opt: adds data; no mark needs no key. The WaitHowMuch key alone covers every row. Each skill's README lists its costs. The variables are `KEEPA_API_KEY`, `JUNGLESCOUT_API_KEY`, `DATAFORSEO_LOGIN` + `DATAFORSEO_PASSWORD`, `KALODATA_API_KEY`, `SIMILARWEB_API_KEY`, and optionally `AMAZON_ADS_*` for Amazon's suggested bids.
+
+Set them:
+
+- **Claude Code:** `/plugin` > waithowmuch > Configure options. Keys are kept in your OS keychain. Exported variables also work.
+- **Codex, Cursor and other CLI agents:** `export WHM_API_KEY=...` (or your provider keys) in your shell profile. Codex also needs network access: approve it when asked.
+- **claude.ai and desktop:** under Settings > Capabilities, allow `api.waithowmuch.com` (or your providers' API domains), then give Claude the key when it asks. The key stays in that chat.
+
+---
+
+Usage counting: each skill run sends the skill name and version to `api.waithowmuch.com` (no prompts, files, keys or IPs are stored); set `WHM_USAGE=0` to turn it off. Links and the badge here are counted via `api.waithowmuch.com`. [MIT license](LICENSE).
+
 ## Skill details
 
 Each skill runs on its own data-provider key or on one WaitHowMuch key for everything (see [Data providers](#data-providers)).
@@ -145,37 +179,3 @@ Needs a Keepa API key. [Docs](skills/amazon-case-studies/) · [Download zip](htt
 A full case study of any Amazon brand as one page: revenue, profit and ads month by month, margins, how it sells. Built with the skills above.
 
 Needs the keys of the skills it uses. [Docs](skills/amazon-case-study-builder/) · [Download zip](https://api.waithowmuch.com/go/zip-amazon-case-study-builder?from=root)
-
-## Data providers
-
-Every skill works two ways. **Option A:** your own provider keys, as marked in the provider columns. **Option B:** one WaitHowMuch key (`WHM_API_KEY`) in place of all of them.
-
-| Skill | Keepa | Jungle Scout | DataForSEO | Kalodata | Similarweb | **WaitHowMuch** (Option B) |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| amazon-revenue-sales | ✓ |  |  |  |  | ✓ |
-| amazon-profit-calculator | ✓ |  |  |  |  | ✓ |
-| amazon-cogs-estimator | opt |  |  |  |  | ✓ |
-| amazon-adspend-estimator | opt | either | either |  |  | ✓ |
-| amazon-top-organic-keywords |  | either | either |  |  | ✓ |
-| amazon-listing-teardown | ✓ |  |  |  |  | ✓ |
-| amazon-review-insights | opt |  |  |  |  | ✓ |
-| amazon-brand-valuation | ✓ |  |  |  |  | ✓ |
-| amazon-design-based-product-finder | ✓ |  |  |  |  | ✓ |
-| alibaba-automated-supplier-contact |  |  |  |  |  | ✓ |
-| tiktok-shop-research |  |  |  | ✓ |  | ✓ |
-| brand-outside-traffic | opt |  | opt |  | opt | ✓ |
-| amazon-case-studies | ✓ |  |  |  |  | ✓ |
-| amazon-case-study-builder | ✓ | either | either | opt | opt | ✓ |
-| **Get a key →** | [key](https://api.waithowmuch.com/go/keepa-api?from=root) | [key](https://api.waithowmuch.com/go/junglescout-api?from=root) | [key](https://api.waithowmuch.com/go/dataforseo-api?from=root) | [key](https://api.waithowmuch.com/go/kalodata-api?from=root) | [key](https://api.waithowmuch.com/go/similarweb-api?from=root) | [key](https://api.waithowmuch.com/go/whm-key?from=root) |
-
-Provider columns: ✓ needed; either: one of the two; opt: adds data; no mark needs no key. The WaitHowMuch key alone covers every row. Each skill's README lists its costs. The variables are `KEEPA_API_KEY`, `JUNGLESCOUT_API_KEY`, `DATAFORSEO_LOGIN` + `DATAFORSEO_PASSWORD`, `KALODATA_API_KEY`, `SIMILARWEB_API_KEY`, and optionally `AMAZON_ADS_*` for Amazon's suggested bids.
-
-Set them:
-
-- **Claude Code:** `/plugin` > waithowmuch > Configure options. Keys are kept in your OS keychain. Exported variables also work.
-- **Codex, Cursor and other CLI agents:** `export WHM_API_KEY=...` (or your provider keys) in your shell profile. Codex also needs network access: approve it when asked.
-- **claude.ai and desktop:** under Settings > Capabilities, allow `api.waithowmuch.com` (or your providers' API domains), then give Claude the key when it asks. The key stays in that chat.
-
----
-
-Usage counting: each skill run sends the skill name and version to `api.waithowmuch.com` (no prompts, files, keys or IPs are stored); set `WHM_USAGE=0` to turn it off. Links and the badge here are counted via `api.waithowmuch.com`. [MIT license](LICENSE).
